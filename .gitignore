@@ -10,6 +10,10 @@ models/*
 *.joblib
 *.zip
 
+# Figures (each person makes them by running the notebooks)
+reports/figures/*
+!reports/figures/.gitkeep
+
 # Python
 __pycache__/
 *.pyc
