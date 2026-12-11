@@ -52,6 +52,27 @@ def draw_frame(ax, frame):
     style_as_image(ax)
 
 
+def draw_processed_frame(ax, frame):
+    """Draw one processed frame (35, 2): shoulders in gray, nose and face as dots, the hand in red."""
+    hand = frame[0:21]
+    nose_and_shoulders = frame[21:24]
+    face = frame[24:35]
+
+    left_shoulder = nose_and_shoulders[1]
+    right_shoulder = nose_and_shoulders[2]
+    ax.plot([left_shoulder[0], right_shoulder[0]], [left_shoulder[1], right_shoulder[1]],
+            color=BODY_COLOR, linewidth=2.5)
+
+    ax.scatter(face[:, 0], face[:, 1], s=8, color=FACE_COLOR)
+    nose = nose_and_shoulders[0]
+    ax.scatter(nose[0], nose[1], s=20, color=FACE_COLOR)
+
+    draw_lines(ax, hand, HAND_LINES, color=HAND_COLORS["right"], width=1.4)
+    ax.scatter(hand[:, 0], hand[:, 1], s=5, color=HAND_COLORS["right"])
+
+    style_as_image(ax)
+
+
 def style_as_image(ax):
     """Make the plot look like the camera image: y goes down, same scale on x and y, no ticks."""
     # When several plots share their axes, flipping twice would undo it, so only flip once.

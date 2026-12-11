@@ -33,9 +33,19 @@ FACE_KEEP = {
     "left_cheek": 234, "right_cheek": 454,
 }
 
-# Upper-body pose points used for normalization / "with shoulders" experiment
-# (MediaPipe pose indices: 0 nose, 11 left shoulder, 12 right shoulder,
-#  13/14 elbows, 15/16 wrists).
-POSE_KEEP = [0, 11, 12, 13, 14, 15, 16]
+# Pose points kept by preprocessing: 0 nose, 11 left shoulder, 12 right shoulder.
+# Elbows and wrists are left out: they are outside the image about half the time (EDA section 6).
+POSE_KEEP = [0, 11, 12]
+
+# Preprocessing settings
+MIN_HAND_FRAMES = 3          # drop clips where the signing hand is found in fewer frames
+
+# Layout of data/processed/clips.npz (written by src/preprocess.py):
+# X[clip, frame, point, xy] with 35 points per frame, x and y only.
+#   hand: the signing hand (left hands are mirrored to look like right hands)
+#   pose: nose, left shoulder, right shoulder
+#   face: the 11 FACE_KEEP points, same order
+PROCESSED_LAYOUT = {"hand": (0, 21), "pose": (21, 24), "face": (24, 35)}
+N_POINTS_PROCESSED = 35
 
 RANDOM_STATE = 42
