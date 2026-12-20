@@ -1,0 +1,5 @@
+const isLocalWebOrigin = ['localhost', '127.0.0.1'].includes(window.location.hostname)
+
+export const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV && isLocalWebOrigin
+  ? 'http://localhost:8000'
+  : 'https://signspeak-api.rithea.live')

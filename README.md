@@ -16,6 +16,8 @@ data/processed/    preprocessed arrays (not in git)
 notebooks/         00 extract (runs on Kaggle), 01 EDA, 02 training, 03 evaluation
 src/               shared code: config, preprocessing, features
 demo/              live webcam demo
+ssl-web/api/       prediction API for the web demo (see its README)
+ssl-web/web/       Vue web app
 models/            saved models (not in git)
 reports/figures/   plots for the report
 ```

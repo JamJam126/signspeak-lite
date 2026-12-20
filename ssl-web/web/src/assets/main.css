@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --primary: #FAFAFC;
+  --hover: #F3F1F7;
+  --focus: #EAE5F0;
+  --border: #E9E5ED;
+  --text: #211A24;
+  --text-sub: #77717D;
+  --accent: #873C91;
+  --on-accent: #FFFFFF;
+  --selection: #EADBED;
+  --scrollbar: #D8CADB;
+  --scrollbar-hover: #873C91;
+  --success: #15803d;
+  --warning: #b45309;
+  --info: #873C91;
+  --error: #c81e1e;
+  --shadow: rgb(40 20 40 / 0.06);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --primary: #0a0a0a;
+  --hover: #1a1a1a;
+  --focus: #1d1d1d;
+  --border: #262626;
+  --text: #fafafa;
+  --text-sub: #b3b3b3;
+  --accent: #fafafa;
+  --on-accent: #0a0a0a;
+  --selection: #262626;
+  --scrollbar: #333333;
+  --scrollbar-hover: #4a4a4a;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --info: #60a5fa;
+  --error: #f87171;
+  --shadow: rgb(0 0 0 / 0.4);
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-hover: var(--hover);
+  --color-focus: var(--focus);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-text-sub: var(--text-sub);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-selection: var(--selection);
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html { scrollbar-color: var(--scrollbar) transparent; scrollbar-width: thin; }
+  body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--primary); color: var(--text); font-family: var(--font-sans); }
+  button { font: inherit; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { border: 2px solid transparent; border-radius: 999px; background: var(--scrollbar) padding-box; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-hover) padding-box; }
+}
+
+.scrollbar-hidden {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hidden::-webkit-scrollbar { display: none; }

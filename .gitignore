@@ -1,6 +1,7 @@
 # Data and models (too big for git)
 data/raw/*
 data/processed/*
+data/test-videos/*
 !data/**/.gitkeep
 models/*
 !models/.gitkeep

@@ -1,0 +1,6 @@
+fastapi
+uvicorn[standard]
+numpy
+joblib
+scikit-learn==1.8.0   # same version as the root requirements.txt, so the saved models load correctly
+tensorflow-cpu
