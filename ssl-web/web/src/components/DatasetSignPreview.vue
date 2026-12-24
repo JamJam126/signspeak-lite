@@ -82,8 +82,8 @@ function draw() {
   context.scale(ratio, ratio)
   context.clearRect(0, 0, width, height)
 
-  const points = frame.map(([x, y]) => ({ x, y }))
-  const valid = frames.value.flat().filter(([x, y]) => Number.isFinite(x) && Number.isFinite(y)).map(([x, y]) => ({ x, y }))
+  const points = frame.map(([x = NaN, y = NaN]) => ({ x, y }))
+  const valid = frames.value.flat().map(([x = NaN, y = NaN]) => ({ x, y })).filter(({ x, y }) => Number.isFinite(x) && Number.isFinite(y))
   if (!valid.length) return
   const minX = Math.min(...valid.map(point => point.x))
   const maxX = Math.max(...valid.map(point => point.x))
