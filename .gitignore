@@ -1,4 +1,4 @@
-# Data and models (too big for git)
+# Data (too big for git) and models
 data/raw/*
 data/processed/*
 data/test-videos/*
@@ -10,6 +10,13 @@ models/*
 *.npy
 *.joblib
 *.zip
+
+# Trained models used by the web demo
+!models/logreg.joblib
+!models/svm.joblib
+!models/ann_landmark_mlp.keras
+!models/ann_scaler.pkl
+!models/ann_classes.json
 
 # Figures (each person makes them by running the notebooks)
 reports/figures/*
