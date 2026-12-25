@@ -45,9 +45,9 @@ const popSignExampleUrl = computed(() => activeGuide.value
   : '')
 const popSignVideoUrl = computed(() => activeGuide.value ? `/examples/${activeGuide.value.word}.mp4` : '')
 const models: Array<{ id: ModelId; name: string; status: string; available: boolean }> = [
-  { id: 'logistic_regression', name: 'Logistic Regression', status: 'Available', available: true },
-  { id: 'svm', name: 'Support Vector Machine', status: 'Available', available: true },
-  { id: 'ann', name: 'Artificial Neural Network', status: 'Available', available: true },
+  { id: 'logistic_regression', name: 'Logistic Regression', status: 'Baseline · 84.4%', available: true },
+  { id: 'svm', name: 'Support Vector Machine', status: '84.3%', available: true },
+  { id: 'ann', name: 'Artificial Neural Network', status: 'Final · 85.2%', available: true },
 ]
 
 function openProbabilityBreakdown(model: { id: ModelId; name: string }) {
@@ -96,7 +96,7 @@ const selectedModelPrediction = computed(() => probabilityModel.value
         <WebcamPreview @prediction="prediction = $event" />
       </div>
       <div class="min-w-0 lg:col-span-2">
-        <h2 class="mb-3 text-sm font-medium">Predicted sign</h2>
+        <h2 class="mb-3 text-sm font-medium">Predicted sign (ANN, final model)</h2>
         <ResultContainer :prediction="prediction?.ann ?? null" />
       </div>
     </section>
@@ -104,7 +104,7 @@ const selectedModelPrediction = computed(() => probabilityModel.value
     <section class="mt-2 pt-7" aria-labelledby="comparison-heading">
       <div class="mb-7">
         <h2 id="comparison-heading" class="text-lg font-semibold">Model comparison</h2>
-        <p class="mt-1 text-sm text-text-sub">All three available models classify the same captured sign.</p>
+        <p class="mt-1 text-sm text-text-sub">All three available models classify the same captured sign. Percentages are test accuracy on 4 signers the models never saw.</p>
       </div>
       
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">

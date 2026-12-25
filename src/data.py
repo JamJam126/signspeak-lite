@@ -29,7 +29,7 @@ def load_raw():
     if not NPZ_PATH.exists() or not META_PATH.exists():
         raise FileNotFoundError(
             f"Missing {NPZ_PATH.name} or {META_PATH.name} in {config.DATA_RAW}. "
-            "Get both files from the Kaggle notebook (or a teammate) and put them in data/raw/."
+            "Run `python -m src.download_data` from the repo root to download both files."
         )
 
     with np.load(NPZ_PATH) as npz_file:
